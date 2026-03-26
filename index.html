@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CheckSite - Website Status Checker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">
+        <span class="logo-icon">&#9679;</span> CheckSite
+      </div>
+      <ul>
+        <li><a href="#checker">Checker</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="checker">
+      <div class="hero-content">
+        <h1>Is Your Website <span class="highlight">Online?</span></h1>
+        <p class="subtitle">Instantly check if any website is up, down, or having issues. Get real-time status reports in seconds.</p>
+
+        <div class="checker-box">
+          <div class="input-group">
+            <input
+              type="text"
+              id="urlInput"
+              placeholder="https://example.com"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="checkBtn" onclick="checkSite()">Check Now</button>
+          </div>
+          <p class="hint">Enter a full URL including https://</p>
+        </div>
+
+        <div id="result" class="result hidden"></div>
+
+        <div id="details" class="details hidden">
+          <div class="detail-card">
+            <span class="detail-label">Status</span>
+            <span id="detailStatus" class="detail-value"></span>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">Response Time</span>
+            <span id="detailTime" class="detail-value"></span>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">Checked At</span>
+            <span id="detailTime2" class="detail-value"></span>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">URL</span>
+            <span id="detailUrl" class="detail-value url-text"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+      <div class="container">
+        <h2>Why Use CheckSite?</h2>
+        <p class="section-sub">Fast, reliable, and easy to use — everything you need to monitor your web presence.</p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">&#9889;</div>
+            <h3>Instant Results</h3>
+            <p>Get real-time status checks with response time measurements in milliseconds.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">&#128270;</div>
+            <h3>Deep Inspection</h3>
+            <p>Check response codes, headers, and detailed connection information for any URL.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">&#127760;</div>
+            <h3>Any Website</h3>
+            <p>Works with any publicly accessible website, API endpoint, or web service.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">&#128202;</div>
+            <h3>History Log</h3>
+            <p>Keep track of all your recent checks in the session history panel below.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="history-section" id="how-it-works">
+      <div class="container">
+        <h2>Check History</h2>
+        <p class="section-sub">Your recent checks from this session.</p>
+        <div id="historyList" class="history-list">
+          <p class="empty-history">No checks yet. Try checking a website above!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 CheckSite. Built for speed and reliability.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
