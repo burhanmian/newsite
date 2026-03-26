@@ -3,115 +3,540 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CheckSite - Website Status Checker</title>
+  <title>Dost — The App That Connects You With What Matters</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <header>
-    <nav>
-      <div class="logo">
-        <span class="logo-icon">&#9679;</span> CheckSite
-      </div>
-      <ul>
-        <li><a href="#checker">Checker</a></li>
+
+  <!-- NAV -->
+  <header id="navbar">
+    <nav class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>Dost
+      </a>
+      <ul class="nav-links">
         <li><a href="#features">Features</a></li>
-        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#how-it-works">How it Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
       </ul>
+      <div class="nav-cta">
+        <a href="#" class="btn-ghost">Log in</a>
+        <a href="#" class="btn-primary">Get Started Free</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#" class="btn-primary w-full">Get Started Free</a>
+    </div>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero" id="checker">
-      <div class="hero-content">
-        <h1>Is Your Website <span class="highlight">Online?</span></h1>
-        <p class="subtitle">Instantly check if any website is up, down, or having issues. Get real-time status reports in seconds.</p>
 
-        <div class="checker-box">
-          <div class="input-group">
-            <input
-              type="text"
-              id="urlInput"
-              placeholder="https://example.com"
-              autocomplete="off"
-              spellcheck="false"
-            />
-            <button id="checkBtn" onclick="checkSite()">Check Now</button>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div class="hero-inner">
+        <div class="badge reveal">
+          <span class="badge-dot"></span> Introducing Dost 2.0 — Now with AI
+        </div>
+        <h1 class="hero-title reveal">
+          The App That Brings<br />
+          <span class="gradient-text">Everyone Closer</span>
+        </h1>
+        <p class="hero-sub reveal">
+          Dost is the all-in-one platform that keeps your team connected, aligned,
+          and moving fast — without the noise.
+        </p>
+        <div class="hero-btns reveal">
+          <a href="#" class="btn-primary btn-lg">Start for Free</a>
+          <a href="#how-it-works" class="btn-outline btn-lg">
+            <span class="play-icon">&#9654;</span> See How It Works
+          </a>
+        </div>
+        <div class="social-proof reveal">
+          <div class="avatars">
+            <img src="https://i.pravatar.cc/32?img=1" alt="" />
+            <img src="https://i.pravatar.cc/32?img=2" alt="" />
+            <img src="https://i.pravatar.cc/32?img=3" alt="" />
+            <img src="https://i.pravatar.cc/32?img=4" alt="" />
+            <img src="https://i.pravatar.cc/32?img=5" alt="" />
           </div>
-          <p class="hint">Enter a full URL including https://</p>
+          <div class="proof-text">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            Loved by <strong>12,000+</strong> teams worldwide
+          </div>
         </div>
 
-        <div id="result" class="result hidden"></div>
-
-        <div id="details" class="details hidden">
-          <div class="detail-card">
-            <span class="detail-label">Status</span>
-            <span id="detailStatus" class="detail-value"></span>
+        <!-- Dashboard Mockup -->
+        <div class="hero-mockup reveal">
+          <div class="mockup-bar">
+            <span></span><span></span><span></span>
           </div>
-          <div class="detail-card">
-            <span class="detail-label">Response Time</span>
-            <span id="detailTime" class="detail-value"></span>
-          </div>
-          <div class="detail-card">
-            <span class="detail-label">Checked At</span>
-            <span id="detailTime2" class="detail-value"></span>
-          </div>
-          <div class="detail-card">
-            <span class="detail-label">URL</span>
-            <span id="detailUrl" class="detail-value url-text"></span>
+          <div class="mockup-body">
+            <div class="mockup-sidebar">
+              <div class="ms-item active"></div>
+              <div class="ms-item"></div>
+              <div class="ms-item"></div>
+              <div class="ms-item"></div>
+              <div class="ms-item"></div>
+            </div>
+            <div class="mockup-content">
+              <div class="mc-header">
+                <div class="mc-title-bar"></div>
+                <div class="mc-actions">
+                  <div class="mc-btn"></div>
+                  <div class="mc-btn accent"></div>
+                </div>
+              </div>
+              <div class="mc-cards">
+                <div class="mc-card"></div>
+                <div class="mc-card tall"></div>
+                <div class="mc-card"></div>
+                <div class="mc-card wide"></div>
+              </div>
+              <div class="mc-chart">
+                <div class="chart-bar" style="height:40%"></div>
+                <div class="chart-bar" style="height:65%"></div>
+                <div class="chart-bar" style="height:50%"></div>
+                <div class="chart-bar accent-bar" style="height:80%"></div>
+                <div class="chart-bar" style="height:60%"></div>
+                <div class="chart-bar" style="height:90%"></div>
+                <div class="chart-bar" style="height:70%"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Features -->
-    <section class="features" id="features">
+    <!-- LOGO BAR -->
+    <section class="logo-bar">
+      <p class="logo-bar-label">Trusted by teams at</p>
+      <div class="logo-track">
+        <div class="logo-slide">
+          <span>Stripe</span>
+          <span>Vercel</span>
+          <span>Linear</span>
+          <span>Notion</span>
+          <span>Figma</span>
+          <span>Loom</span>
+          <span>Supabase</span>
+          <span>Clerk</span>
+          <span>Stripe</span>
+          <span>Vercel</span>
+          <span>Linear</span>
+          <span>Notion</span>
+          <span>Figma</span>
+          <span>Loom</span>
+          <span>Supabase</span>
+          <span>Clerk</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section" id="features">
       <div class="container">
-        <h2>Why Use CheckSite?</h2>
-        <p class="section-sub">Fast, reliable, and easy to use — everything you need to monitor your web presence.</p>
-        <div class="feature-grid">
-          <div class="feature-card">
+        <div class="section-label reveal">Features</div>
+        <h2 class="section-title reveal">Everything your team needs</h2>
+        <p class="section-sub reveal">Powerful tools designed to help modern teams move faster, communicate clearer, and build better.</p>
+        <div class="features-grid">
+          <div class="feature-card reveal">
             <div class="feature-icon">&#9889;</div>
-            <h3>Instant Results</h3>
-            <p>Get real-time status checks with response time measurements in milliseconds.</p>
+            <h3>Real-time Sync</h3>
+            <p>Changes reflect instantly across your entire team. No refresh needed, no stale data — ever.</p>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon">&#128270;</div>
-            <h3>Deep Inspection</h3>
-            <p>Check response codes, headers, and detailed connection information for any URL.</p>
+          <div class="feature-card reveal">
+            <div class="feature-icon">&#129504;</div>
+            <h3>AI-powered Insights</h3>
+            <p>Let our AI surface what matters most. Get smart summaries, suggestions, and action items automatically.</p>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon">&#127760;</div>
-            <h3>Any Website</h3>
-            <p>Works with any publicly accessible website, API endpoint, or web service.</p>
+          <div class="feature-card reveal">
+            <div class="feature-icon">&#128274;</div>
+            <h3>Enterprise Security</h3>
+            <p>End-to-end encryption, SSO, audit logs, and SOC 2 compliance — security built in from day one.</p>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon">&#128202;</div>
-            <h3>History Log</h3>
-            <p>Keep track of all your recent checks in the session history panel below.</p>
+          <div class="feature-card reveal">
+            <div class="feature-icon">&#128200;</div>
+            <h3>Advanced Analytics</h3>
+            <p>Track team performance, spot bottlenecks, and make data-driven decisions with beautiful dashboards.</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">&#128279;</div>
+            <h3>150+ Integrations</h3>
+            <p>Connect with Slack, GitHub, Figma, Jira, and 150+ other tools your team already uses.</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">&#128241;</div>
+            <h3>Mobile First</h3>
+            <p>Full-featured iOS and Android apps so your team stays in sync whether at a desk or on the go.</p>
+          </div>
+        </div>
+
+        <!-- Big Feature Highlight -->
+        <div class="feature-highlight reveal">
+          <div class="fh-text">
+            <div class="section-label">Spotlight</div>
+            <h3>Collaborate without the chaos</h3>
+            <p>Dost brings conversations, tasks, docs, and decisions into one unified workspace. Stop jumping between tools — start getting things done.</p>
+            <ul class="fh-list">
+              <li><span class="check">&#10003;</span> Shared inboxes and threaded discussions</li>
+              <li><span class="check">&#10003;</span> Real-time collaborative documents</li>
+              <li><span class="check">&#10003;</span> Smart task assignment with AI</li>
+              <li><span class="check">&#10003;</span> Goal tracking and OKRs built-in</li>
+            </ul>
+            <a href="#" class="btn-primary">Explore Features</a>
+          </div>
+          <div class="fh-visual">
+            <div class="fh-card">
+              <div class="fhc-row">
+                <div class="fhc-avatar"></div>
+                <div class="fhc-lines">
+                  <div class="fhc-line w70"></div>
+                  <div class="fhc-line w40 thin"></div>
+                </div>
+                <div class="fhc-badge">Done</div>
+              </div>
+              <div class="fhc-row">
+                <div class="fhc-avatar purple"></div>
+                <div class="fhc-lines">
+                  <div class="fhc-line w85"></div>
+                  <div class="fhc-line w55 thin"></div>
+                </div>
+                <div class="fhc-badge blue">In Progress</div>
+              </div>
+              <div class="fhc-row">
+                <div class="fhc-avatar pink"></div>
+                <div class="fhc-lines">
+                  <div class="fhc-line w60"></div>
+                  <div class="fhc-line w35 thin"></div>
+                </div>
+                <div class="fhc-badge yellow">Review</div>
+              </div>
+              <div class="fhc-progress">
+                <div class="fhcp-label">
+                  <span>Sprint Progress</span><span class="fhcp-pct">74%</span>
+                </div>
+                <div class="fhcp-bar"><div class="fhcp-fill" style="width:74%"></div></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- History -->
-    <section class="history-section" id="how-it-works">
+    <!-- HOW IT WORKS -->
+    <section class="how-section" id="how-it-works">
       <div class="container">
-        <h2>Check History</h2>
-        <p class="section-sub">Your recent checks from this session.</p>
-        <div id="historyList" class="history-list">
-          <p class="empty-history">No checks yet. Try checking a website above!</p>
+        <div class="section-label reveal">Process</div>
+        <h2 class="section-title reveal">Up and running in minutes</h2>
+        <p class="section-sub reveal">Getting started with Dost is simple. No complex setup, no long onboarding — just instant value.</p>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <h3>Create your workspace</h3>
+              <p>Sign up free and set up your workspace in under 2 minutes. Invite your team with a single link.</p>
+            </div>
+          </div>
+          <div class="step-arrow reveal">&#8594;</div>
+          <div class="step reveal">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <h3>Connect your tools</h3>
+              <p>Import your existing projects and connect the apps your team already relies on with one click.</p>
+            </div>
+          </div>
+          <div class="step-arrow reveal">&#8594;</div>
+          <div class="step reveal">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <h3>Start shipping faster</h3>
+              <p>Watch your team align, collaborate, and hit goals with clarity and speed you've never seen before.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-label reveal">Testimonials</div>
+        <h2 class="section-title reveal">Loved by thousands of teams</h2>
+        <p class="section-sub reveal">Don't just take our word for it — here's what real users have to say about Dost.</p>
+        <div class="testimonials-grid">
+          <div class="testi-card reveal">
+            <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Dost completely transformed how our remote team collaborates. We cut our meeting time by 40% in the first month alone."</p>
+            <div class="testi-author">
+              <img src="https://i.pravatar.cc/40?img=10" alt="" />
+              <div>
+                <strong>Sarah Chen</strong>
+                <span>Head of Product, Vercel</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"The AI features are genuinely useful — not gimmicky. It actually saves us time every single day. Highly recommend."</p>
+            <div class="testi-author">
+              <img src="https://i.pravatar.cc/40?img=11" alt="" />
+              <div>
+                <strong>Marcus Lee</strong>
+                <span>Engineering Lead, Linear</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card reveal featured">
+            <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"We evaluated 6 tools before choosing Dost. Nothing else came close in terms of polish, speed, and the overall experience for the team."</p>
+            <div class="testi-author">
+              <img src="https://i.pravatar.cc/40?img=12" alt="" />
+              <div>
+                <strong>Priya Sharma</strong>
+                <span>CEO, Growthbase</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Onboarding our 50-person team was seamless. The integrations work perfectly and support is incredibly responsive."</p>
+            <div class="testi-author">
+              <img src="https://i.pravatar.cc/40?img=13" alt="" />
+              <div>
+                <strong>James Wright</strong>
+                <span>CTO, Frameshift</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Finally a tool that designers and engineers can both love. The UX is beautiful and the performance is rock solid."</p>
+            <div class="testi-author">
+              <img src="https://i.pravatar.cc/40?img=14" alt="" />
+              <div>
+                <strong>Aisha Okonkwo</strong>
+                <span>Design Director, Figma</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Switched from three separate tools to just Dost. Our team is happier, more focused, and shipping twice as fast."</p>
+            <div class="testi-author">
+              <img src="https://i.pravatar.cc/40?img=15" alt="" />
+              <div>
+                <strong>Tom Eriksson</strong>
+                <span>VP Engineering, Loom</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-label reveal">Pricing</div>
+        <h2 class="section-title reveal">Simple, transparent pricing</h2>
+        <p class="section-sub reveal">Start free. Upgrade when you're ready. No hidden fees.</p>
+        <div class="billing-toggle reveal">
+          <span id="monthlyLabel" class="toggle-label active">Monthly</span>
+          <button class="toggle-btn" id="billingToggle" onclick="toggleBilling()">
+            <span class="toggle-knob"></span>
+          </button>
+          <span id="annualLabel" class="toggle-label">Annual <span class="save-badge">Save 20%</span></span>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card reveal">
+            <div class="plan-name">Starter</div>
+            <div class="plan-price">
+              <span class="price-amount" data-monthly="$0" data-annual="$0">$0</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="plan-desc">Perfect for individuals and small projects just getting started.</p>
+            <ul class="plan-features">
+              <li><span class="pf-check">&#10003;</span> Up to 3 members</li>
+              <li><span class="pf-check">&#10003;</span> 5 active projects</li>
+              <li><span class="pf-check">&#10003;</span> 1GB storage</li>
+              <li><span class="pf-check">&#10003;</span> Basic integrations</li>
+              <li class="muted"><span class="pf-x">&#10005;</span> AI features</li>
+              <li class="muted"><span class="pf-x">&#10005;</span> Analytics</li>
+            </ul>
+            <a href="#" class="btn-outline plan-btn">Get Started Free</a>
+          </div>
+          <div class="price-card popular reveal">
+            <div class="popular-badge">Most Popular</div>
+            <div class="plan-name">Pro</div>
+            <div class="plan-price">
+              <span class="price-amount" data-monthly="$19" data-annual="$15">$19</span>
+              <span class="price-period">/month per user</span>
+            </div>
+            <p class="plan-desc">Everything growing teams need to collaborate and move fast.</p>
+            <ul class="plan-features">
+              <li><span class="pf-check">&#10003;</span> Unlimited members</li>
+              <li><span class="pf-check">&#10003;</span> Unlimited projects</li>
+              <li><span class="pf-check">&#10003;</span> 100GB storage</li>
+              <li><span class="pf-check">&#10003;</span> All integrations</li>
+              <li><span class="pf-check">&#10003;</span> Full AI features</li>
+              <li><span class="pf-check">&#10003;</span> Advanced analytics</li>
+            </ul>
+            <a href="#" class="btn-primary plan-btn">Start Pro Trial</a>
+          </div>
+          <div class="price-card reveal">
+            <div class="plan-name">Enterprise</div>
+            <div class="plan-price">
+              <span class="price-amount" data-monthly="Custom" data-annual="Custom">Custom</span>
+            </div>
+            <p class="plan-desc">Tailored solutions for large organizations with custom needs.</p>
+            <ul class="plan-features">
+              <li><span class="pf-check">&#10003;</span> Everything in Pro</li>
+              <li><span class="pf-check">&#10003;</span> SSO &amp; SAML</li>
+              <li><span class="pf-check">&#10003;</span> SOC 2 &amp; HIPAA</li>
+              <li><span class="pf-check">&#10003;</span> Dedicated support</li>
+              <li><span class="pf-check">&#10003;</span> SLA guarantee</li>
+              <li><span class="pf-check">&#10003;</span> Custom contracts</li>
+            </ul>
+            <a href="#" class="btn-outline plan-btn">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-inner">
+        <div class="section-label reveal">FAQ</div>
+        <h2 class="section-title reveal">Frequently asked questions</h2>
+        <p class="section-sub reveal">Everything you need to know before getting started.</p>
+        <div class="faq-list">
+          <div class="faq-item reveal" onclick="toggleFaq(this)">
+            <div class="faq-q">
+              <span>Is there a free plan?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">Yes! Dost has a generous free Starter plan that includes up to 3 members, 5 projects, and 1GB of storage. No credit card required.</div>
+          </div>
+          <div class="faq-item reveal" onclick="toggleFaq(this)">
+            <div class="faq-q">
+              <span>Can I cancel anytime?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">Absolutely. You can cancel your subscription at any time from your account settings. You'll retain access until the end of your billing period, with no cancellation fees.</div>
+          </div>
+          <div class="faq-item reveal" onclick="toggleFaq(this)">
+            <div class="faq-q">
+              <span>How does the AI work?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">Dost uses large language models to analyze your workspace activity and surface intelligent summaries, task suggestions, and priority recommendations — all without storing your data for model training.</div>
+          </div>
+          <div class="faq-item reveal" onclick="toggleFaq(this)">
+            <div class="faq-q">
+              <span>What integrations are supported?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">We support 150+ integrations including Slack, GitHub, GitLab, Figma, Jira, Linear, Notion, Google Workspace, Zoom, and many more. Pro and Enterprise plans get access to all integrations.</div>
+          </div>
+          <div class="faq-item reveal" onclick="toggleFaq(this)">
+            <div class="faq-q">
+              <span>Is my data secure?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">Security is a top priority. Dost uses end-to-end encryption at rest and in transit, is SOC 2 Type II certified, and undergoes regular third-party security audits. Enterprise plans also support HIPAA compliance.</div>
+          </div>
+          <div class="faq-item reveal" onclick="toggleFaq(this)">
+            <div class="faq-q">
+              <span>Do you offer a trial for Pro?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">Yes, every new team gets a 14-day free trial of the Pro plan with full access to all features. No credit card required to start your trial.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-section">
+      <div class="cta-glow"></div>
+      <div class="container cta-inner">
+        <h2 class="reveal">Start building with Dost today</h2>
+        <p class="reveal">Join 12,000+ teams already using Dost to move faster and work smarter.</p>
+        <div class="cta-btns reveal">
+          <a href="#" class="btn-primary btn-lg">Get Started Free</a>
+          <a href="#" class="btn-outline btn-lg">Talk to Sales</a>
+        </div>
+        <p class="cta-note reveal">No credit card required &middot; Free 14-day Pro trial &middot; Cancel anytime</p>
+      </div>
+    </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer>
-    <div class="container">
-      <p>&copy; 2024 CheckSite. Built for speed and reliability.</p>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-dot"></span>Dost</div>
+        <p>The all-in-one platform that keeps your team connected, aligned, and moving fast.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Twitter">&#120143;</a>
+          <a href="#" aria-label="GitHub">&#9670;</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#">Features</a>
+          <a href="#">Pricing</a>
+          <a href="#">Changelog</a>
+          <a href="#">Roadmap</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="#">Documentation</a>
+          <a href="#">API Reference</a>
+          <a href="#">Status</a>
+          <a href="#">Community</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Security</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2024 Dost Inc. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
     </div>
   </footer>
 
