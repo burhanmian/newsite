@@ -62,6 +62,30 @@ window.addEventListener('scroll', () => {
     : 'none';
 });
 
+/* ── CTA email form ─────────────────────────── */
+function handleCtaForm(e) {
+  e.preventDefault();
+  const input = e.target.querySelector('.cta-email');
+  const btn   = e.target.querySelector('button');
+  const original = btn.textContent;
+  btn.textContent = '✓ Check your inbox!';
+  btn.disabled = true;
+  input.value = '';
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.disabled = false;
+  }, 3000);
+}
+
+/* ── Close mobile menu on outside click ─────── */
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('mobileMenu');
+  const ham   = document.getElementById('hamburger');
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+
 /* ── Animate progress bar when visible ──────── */
 const progressBar = document.querySelector('.fhcp-fill');
 if (progressBar) {
